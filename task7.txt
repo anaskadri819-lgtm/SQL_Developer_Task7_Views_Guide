@@ -1,0 +1,54 @@
+-- example of sample  data of spl 
+
+
+
+--sample_data.sql
+
+
+
+DROP TABLE IF EXISTS employees;
+DROP TABLE IF EXISTS departments;
+
+CREATE TABLE departments (
+  id INTEGER PRIMARY KEY,
+  name TEXT NOT NULL,
+  location TEXT
+);
+
+CREATE TABLE employees (
+  id INTEGER PRIMARY KEY,
+  name TEXT NOT NULL,
+  salary INTEGER,
+  dept_id INTEGER,
+  FOREIGN KEY (dept_id) REFERENCES departments(id)
+);
+
+INSERT INTO departments (id, name, location) VALUES
+(1, 'Engineering', 'Delhi'),
+(2, 'Sales', 'Mumbai'),
+(3, 'HR', 'Bangalore');
+
+INSERT INTO employees (id, name, salary, dept_id) VALUES
+(1, 'Asha', 70000, 1),
+(2, 'Rahul', 55000, 2),
+(3, 'Maya', 80000, 1),
+(4, 'Vikram', 45000, 3);
+
+
+
+  example of create view 
+
+-- create_views.sql
+-- Simple view showing employee with department name
+CREATE VIEW IF NOT EXISTS emp_dept AS
+SELECT e.id, e.name AS employee_name, e.salary, d.name AS dept_name, d.location
+FROM employees e
+JOIN departments d ON e.dept_id = d.id;
+
+-- View with aggregation: average salary per department
+CREATE VIEW IF NOT EXISTS dept_avg_salary AS
+SELECT d.id AS dept_id, d.name AS dept_name, AVG(e.salary) AS avg_salary, COUNT(e.id) AS emp_count
+FROM departments d
+LEFT JOIN employees e ON e.dept_id = d.id
+GROUP BY d.id, d.name;
+
